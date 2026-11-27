@@ -1,36 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import PortfolioBackground from "./components/background/PortfolioBackground";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Vibinson Raj G | Portfolio",
-  description:
-    "Portfolio of Vibinson Raj G ",
-  
+  title: "Vibinson Raj G | Full Stack Developer",
+  description: "Vibinson Raj G is a full stack developer and cybersecurity enthusiast based in Bengaluru, India.",
   authors: [{ name: "Vibinson Raj G" }],
-  creator: "Vibinson Raj G",
-  icons: {
-  icon: "/image.jpg",
-},
-}
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body><PortfolioBackground />{children}</body>
     </html>
   );
 }

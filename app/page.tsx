@@ -1,56 +1,30 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Certification from "./components/Certification";
-import Projects from "./components/Projects";
-import Practice from "./components/Practice";
-import Blog from "./components/Blog";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-
+import Navbar from "./components/layout/Navbar";
+import Hero from "./components/hero/Hero";
+import Skills from "./components/credentials/Skills";
+import Certification from "./components/credentials/Certification";
+import Experience from "./components/journey/Experience";
+import Projects from "./components/projects/Projects";
+import Contact from "./components/contact/Contact";
+import Footer from "./components/layout/Footer";
 
 export default function Home() {
   return (
-    <main className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-
-      <section id="home">
+      <main id="main">
         <Hero />
-      </section>
-
-      <section id="about">
-        <About />
-      </section>
-
-      
-      <section id="experience">
-        <Experience />
-      </section> 
-
-      <section id="certifications">
-        <Certification/>
-      </section> 
-
-      <section id="projects">
+        <div className="shell section section-pair credentials-pair">
+          <Skills />
+          <Certification />
+        </div>
+        <section id="journey" className="shell section section-pair journey-pair" aria-labelledby="journey-title">
+          <Experience />
+        </section>
         <Projects />
-      </section> 
-
-      <section id="practice">
-        <Practice />
-      </section> 
-
-      <section id="blog">
-        <Blog />
-      </section>
-
-      <section id="contact">
         <Contact />
-      </section> 
-
-      <section id="footer">
-        <Footer />
-      </section> 
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
